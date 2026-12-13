@@ -28,7 +28,7 @@ public class ShortenerService {
         String encodedId = base62Operations.encode(id);
         url.setEncodedUrlId(encodedId);
         //urlRepository.save(url); WILL BE HANDLED BY DIRTY CHECKING
-        return "http://localhost:8080/" + encodedId;
+        return "http://localhost:8080/r/" + encodedId;
     }
 
 

@@ -1,8 +1,15 @@
 package org.urlshortener.pojos;
 
+import jakarta.validation.constraints.NotBlank;
+
+
 public class UrlShortenerRequest {
 
+    //@NonNull
+    @NotBlank
     private String url;
+    public UrlShortenerRequest() {
+    }
 
     public UrlShortenerRequest(String url) {
         this.url = url;
@@ -14,5 +21,10 @@ public class UrlShortenerRequest {
 
     public void setUrl(String url) {
         this.url = url;
+    }
+
+    @Override
+    public String toString() {
+        return url;
     }
 }
