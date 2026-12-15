@@ -2,6 +2,7 @@ package org.urlshortener.services;
 
 import org.springframework.stereotype.Service;
 import org.urlshortener.dtos.Url;
+import org.urlshortener.exception.UrlNotFoundException;
 import org.urlshortener.repository.UrlRepository;
 
 import java.util.Optional;
@@ -15,9 +16,10 @@ public class RedirectService {
         this.urlRepository  = urlRepository;
     }
 
-    public String getOriginalUrl(String id) throws Exception {
+    public String getOriginalUrl(String id) {
+        System.out.println("Received short ID: " + id);
         Url url = urlRepository.findUrlByEncodedUrlId(id).
-                orElseThrow(() -> new Exception("Url not found"));
+                orElseThrow(UrlNotFoundException::new);
         return url.getUrl();
 
 //        Url url = urlRepository.findByEncodedUrlId(encodedId)

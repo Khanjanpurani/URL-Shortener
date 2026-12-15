@@ -1,7 +1,8 @@
 package org.urlshortener.services;
 
-import jakarta.transaction.Transactional;
+
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.urlshortener.dtos.*;
 import org.urlshortener.pojos.*;
 import org.urlshortener.repository.UrlRepository;
@@ -11,17 +12,20 @@ public class ShortenerService {
 
     private final Base62Service base62Operations;
     private final UrlRepository urlRepository;
+    private final UrlNormalizationService urlNormalizationService;
 
-    public ShortenerService(Base62Service base62Operations,UrlRepository urlRepository){
+    public ShortenerService(Base62Service base62Operations,UrlRepository urlRepository,UrlNormalizationService urlNormalizationService){
         this.base62Operations = base62Operations;
         this.urlRepository = urlRepository;
+        this.urlNormalizationService = urlNormalizationService;
 
     }
 
     //For converting the url into base62 encoded
     @Transactional
     public String getEncodedUrlAndSaveUrl(UrlShortenerRequest urlShortenerRequest){
-        Url url = new Url(null, urlShortenerRequest.getUrl());
+        String originalUrl = urlNormalizationService.normalizeUrl(urlShortenerRequest.getUrl());
+        Url url = new Url(null, originalUrl);
         urlRepository.save(url);
        // urlRepository.saveAndFlush(url);
         long id = url.getId();

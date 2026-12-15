@@ -10,7 +10,6 @@ import org.urlshortener.services.RedirectService;
 import org.urlshortener.services.ShortenerService;
 
 import java.net.URI;
-import java.net.URISyntaxException;
 
 @RestController
 public class UrlShortenerController {
@@ -32,7 +31,7 @@ public class UrlShortenerController {
 //        return shortenerService.getEncodedUrlAndSaveUrl(new UrlShortenerRequest(url));
 //    }
 
-    //TODO ADD REDIS,JWT,EXCEPTION HANDLING,LOGGING USING ADVICE,RATE LIMIT,USER ISOLATION,ASYNC,ANALYTICS(HOW MANY CLICKS ETC),LOAD TEST
+    //TODO ADD REDIS,JWT,EXCEPTION HANDLING,DEDUP FOR URL,AOP,LOGGING USING ADVICE,RATE LIMIT,USER ISOLATION,ASYNC,ANALYTICS(HOW MANY CLICKS ETC),LOAD TEST
     //TODO CHECK IF THE URL IS ALREADY SHORTENED OR NOT & IF SHORTENED RETURN THAT ONLY
     @PostMapping(value = "/s")
     public ResponseEntity<UrlShortenerResponse> getShortenedUrl(@Valid @RequestBody UrlShortenerRequest urlShortenerRequest){
