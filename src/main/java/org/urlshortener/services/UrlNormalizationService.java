@@ -35,20 +35,15 @@ public class UrlNormalizationService {
 
             String scheme = uri.getScheme();
 
-            if (!"http".equalsIgnoreCase(scheme) &&
-                    !"https".equalsIgnoreCase(scheme)) {
-                throw new InvalidUrlException(
-                        "Only HTTP and HTTPS URLs are allowed");
+            if (!"http".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme)) {
+                throw new InvalidUrlException("Only HTTP and HTTPS URLs are allowed");
             }
 
-            if (!uri.isAbsolute() ||
-                    uri.getHost() == null ||
-                    uri.getHost().isBlank()) {
+            if (!uri.isAbsolute() || uri.getHost() == null || uri.getHost().isBlank()) {
                 throw new InvalidUrlException("Invalid URL");
             }
 
-            if (uri.getUserInfo() != null) {
-                throw new InvalidUrlException(
+            if (uri.getUserInfo() != null) {throw new InvalidUrlException(
                         "URL credentials are not allowed");
             }
 

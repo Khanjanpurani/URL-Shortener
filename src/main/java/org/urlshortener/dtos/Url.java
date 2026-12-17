@@ -1,6 +1,7 @@
 package org.urlshortener.dtos;
 
 import jakarta.persistence.*;
+import org.hibernate.validator.constraints.BitcoinAddress;
 
 @Entity
 public class Url {
@@ -13,6 +14,8 @@ public class Url {
     @Column(unique = true)//HAD TO REMOVE NULLABLE FROM HERE AS FLOW OF SAVING AND GENERATING THE SHORTENED URL
     private String encodedUrlId;
     private String url;
+    @Column( unique = true)
+    private String urlHash;
 
     public Url(String encodedUrlId, String url) {
         this.encodedUrlId = encodedUrlId;
@@ -44,5 +47,13 @@ public class Url {
 
     public void setUrl(String url) {
         this.url = url;
+    }
+
+    public String getUrlHash() {
+        return urlHash;
+    }
+
+    public void setUrlHash(String urlHash) {
+        this.urlHash = urlHash;
     }
 }

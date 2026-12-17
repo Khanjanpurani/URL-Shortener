@@ -1,11 +1,17 @@
 package org.urlshortener.services;
 
 
+import ch.qos.logback.core.util.MD5Util;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.urlshortener.dtos.*;
 import org.urlshortener.pojos.*;
 import org.urlshortener.repository.UrlRepository;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.HexFormat;
+import java.util.Optional;
 
 @Service
 public class ShortenerService {
@@ -25,17 +31,44 @@ public class ShortenerService {
     @Transactional
     public String getEncodedUrlAndSaveUrl(UrlShortenerRequest urlShortenerRequest){
         String originalUrl = urlNormalizationService.normalizeUrl(urlShortenerRequest.getUrl());
+
+        String urlHash = getHash(originalUrl);
+
+        if(urlHash == null){
+            throw new RuntimeException("URL hash can not be generated");
+        }
+        Url alreadyExisted= checkIfUrlAlreadyExists(urlHash);
+        if(alreadyExisted != null){
+            return "http://localhost:8080/r/" + alreadyExisted.getEncodedUrlId();
+        }
+
         Url url = new Url(null, originalUrl);
         urlRepository.save(url);
        // urlRepository.saveAndFlush(url);
         long id = url.getId();
         String encodedId = base62Operations.encode(id);
         url.setEncodedUrlId(encodedId);
+        url.setUrlHash(urlHash);
         //urlRepository.save(url); WILL BE HANDLED BY DIRTY CHECKING
         return "http://localhost:8080/r/" + encodedId;
     }
 
-
     //public String getDecodedUrl()
+    private String getHash(String url){
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] hashBytes = md.digest(url.getBytes(StandardCharsets.UTF_8));
+            return HexFormat.of().formatHex(hashBytes);
+        } catch (Exception e) {
+            //Add error log here url hash generation failed
+        }
+        return null;
+    }
 
+    private Url checkIfUrlAlreadyExists(String urlHash){
+
+        Optional<Url> alreadyExistsUrl = urlRepository.findUrlByUrlHash(urlHash);
+        return alreadyExistsUrl.orElse(null);
+
+    }
 }

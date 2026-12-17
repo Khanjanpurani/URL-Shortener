@@ -11,4 +11,6 @@ public interface UrlRepository extends JpaRepository<Url,Long> {
 
     //WHY USE OPTIONAL HERE WHY NOT DIRECT URL OBJECT?
     Optional<Url> findUrlByEncodedUrlId(String id);
+
+    Optional<Url> findUrlByUrlHash(String urlHash);
 }
