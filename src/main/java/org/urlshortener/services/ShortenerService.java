@@ -4,6 +4,7 @@ package org.urlshortener.services;
 import ch.qos.logback.core.util.MD5Util;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.urlshortener.annotation.LogExecutionTiming;
 import org.urlshortener.dtos.*;
 import org.urlshortener.pojos.*;
 import org.urlshortener.repository.UrlRepository;
@@ -29,6 +30,7 @@ public class ShortenerService {
 
     //For converting the url into base62 encoded
     @Transactional
+    @LogExecutionTiming
     public String getEncodedUrlAndSaveUrl(UrlShortenerRequest urlShortenerRequest){
         String originalUrl = urlNormalizationService.normalizeUrl(urlShortenerRequest.getUrl());
 
@@ -42,18 +44,20 @@ public class ShortenerService {
             return "http://localhost:8080/r/" + alreadyExisted.getEncodedUrlId();
         }
 
-        Url url = new Url(null, originalUrl);
+        Url url = new Url(null, originalUrl,urlHash);
         urlRepository.save(url);
        // urlRepository.saveAndFlush(url);
         long id = url.getId();
         String encodedId = base62Operations.encode(id);
         url.setEncodedUrlId(encodedId);
-        url.setUrlHash(urlHash);
+//        url.setUrlHash(urlHash);
         //urlRepository.save(url); WILL BE HANDLED BY DIRTY CHECKING
         return "http://localhost:8080/r/" + encodedId;
     }
 
     //public String getDecodedUrl()
+    @LogExecutionTiming
+    //will aop will not work here as method is private still keeping it here from learning pov
     private String getHash(String url){
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
@@ -65,6 +69,8 @@ public class ShortenerService {
         return null;
     }
 
+    @LogExecutionTiming
+    //will aop will not work here as method is private still keeping it here from learning pov
     private Url checkIfUrlAlreadyExists(String urlHash){
 
         Optional<Url> alreadyExistsUrl = urlRepository.findUrlByUrlHash(urlHash);

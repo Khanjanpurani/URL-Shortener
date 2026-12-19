@@ -17,9 +17,10 @@ public class Url {
     @Column( unique = true)
     private String urlHash;
 
-    public Url(String encodedUrlId, String url) {
+    public Url(String encodedUrlId, String url,String urlHash) {
         this.encodedUrlId = encodedUrlId;
         this.url = url;
+        this.urlHash = urlHash;
     }
 
     public Url() {

@@ -1,6 +1,7 @@
 package org.urlshortener.services;
 
 import org.springframework.stereotype.Service;
+import org.urlshortener.annotation.LogExecutionTiming;
 import org.urlshortener.exception.InvalidUrlException;
 
 import java.net.URI;
@@ -9,6 +10,7 @@ import java.net.URISyntaxException;
 @Service
 public class UrlNormalizationService {
 
+    @LogExecutionTiming
     public String normalizeUrl(String input) {
 
         if (input == null || input.isBlank()) {
