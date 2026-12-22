@@ -13,4 +13,6 @@ public interface UrlRepository extends JpaRepository<Url,Long> {
     Optional<Url> findUrlByEncodedUrlId(String id);
 
     Optional<Url> findUrlByUrlHash(String urlHash);
+
+    Optional<Url> findByUrlHashAndUserId(String urlHash, Integer userId);
 }

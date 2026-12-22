@@ -2,12 +2,15 @@ package org.urlshortener.services;
 
 
 import ch.qos.logback.core.util.MD5Util;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.urlshortener.annotation.LogExecutionTiming;
 import org.urlshortener.dtos.*;
 import org.urlshortener.pojos.*;
 import org.urlshortener.repository.UrlRepository;
+import org.urlshortener.repository.UserRepository;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -20,11 +23,13 @@ public class ShortenerService {
     private final Base62Service base62Operations;
     private final UrlRepository urlRepository;
     private final UrlNormalizationService urlNormalizationService;
+    private final UserRepository userRepository;
 
-    public ShortenerService(Base62Service base62Operations,UrlRepository urlRepository,UrlNormalizationService urlNormalizationService){
+    public ShortenerService(Base62Service base62Operations,UrlRepository urlRepository,UrlNormalizationService urlNormalizationService,UserRepository userRepository){
         this.base62Operations = base62Operations;
         this.urlRepository = urlRepository;
         this.urlNormalizationService = urlNormalizationService;
+        this.userRepository  = userRepository;
 
     }
 
@@ -32,6 +37,8 @@ public class ShortenerService {
     @Transactional
     @LogExecutionTiming
     public String getEncodedUrlAndSaveUrl(UrlShortenerRequest urlShortenerRequest){
+        User user = getAuthenticatedUser();
+
         String originalUrl = urlNormalizationService.normalizeUrl(urlShortenerRequest.getUrl());
 
         String urlHash = getHash(originalUrl);
@@ -39,12 +46,13 @@ public class ShortenerService {
         if(urlHash == null){
             throw new RuntimeException("URL hash can not be generated");
         }
-        Url alreadyExisted= checkIfUrlAlreadyExists(urlHash);
+        Url alreadyExisted = urlRepository.findByUrlHashAndUserId(urlHash, user.getId()).orElse(null);
         if(alreadyExisted != null){
             return "http://localhost:8080/r/" + alreadyExisted.getEncodedUrlId();
         }
 
         Url url = new Url(null, originalUrl,urlHash);
+        url.setUser(user);
         urlRepository.save(url);
        // urlRepository.saveAndFlush(url);
         long id = url.getId();
@@ -76,5 +84,17 @@ public class ShortenerService {
         Optional<Url> alreadyExistsUrl = urlRepository.findUrlByUrlHash(urlHash);
         return alreadyExistsUrl.orElse(null);
 
+    }
+
+    private User getAuthenticatedUser() {
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        String accountId = authentication.getName();
+
+        Integer userId = Integer.valueOf(accountId);
+
+        return userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("Authenticated user not found"));
     }
 }

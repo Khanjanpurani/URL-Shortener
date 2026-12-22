@@ -14,8 +14,12 @@ public class Url {
     @Column(unique = true)//HAD TO REMOVE NULLABLE FROM HERE AS FLOW OF SAVING AND GENERATING THE SHORTENED URL
     private String encodedUrlId;
     private String url;
-    @Column( unique = true)
+   // @Column( unique = true)BCZ THIS HAPPENS IT ALL USER LEVEL SO WILL HAVE TO ADD FOR PER USER
     private String urlHash;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
     public Url(String encodedUrlId, String url,String urlHash) {
         this.encodedUrlId = encodedUrlId;
@@ -56,5 +60,13 @@ public class Url {
 
     public void setUrlHash(String urlHash) {
         this.urlHash = urlHash;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }
