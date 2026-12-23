@@ -34,6 +34,7 @@ public class ShortenerService {
     }
 
     //For converting the url into base62 encoded
+    //TODO WHAT HAPPENS WHEN 2 REQUEST COME FROM SAME USER WITH SAME URL AT SAME TIME HANDLE THIS CASE
     @Transactional
     @LogExecutionTiming
     public String getEncodedUrlAndSaveUrl(UrlShortenerRequest urlShortenerRequest){
