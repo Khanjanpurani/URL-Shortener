@@ -11,7 +11,9 @@ public class Url {
    // @GeneratedValue(strategy = GenerationType.SEQUENCE) -- WHY THIS WORKS WITH POSTGRES ONLY NOT WITH MYSQL
     private long id;
     //@Column(unique = true, nullable = false)
-    @Column(unique = true)//HAD TO REMOVE NULLABLE FROM HERE AS FLOW OF SAVING AND GENERATING THE SHORTENED URL
+    //@Column(unique = true)//HAD TO REMOVE NULLABLE FROM HERE AS FLOW OF SAVING AND GENERATING THE SHORTENED URL
+    // Case-sensitive Base62 ID SO 6A and 6a CAN BE INSERTED AND UPDATED WITHOUT GIVING SQL INTEGRITY EXCEPTION
+    @Column(unique = true, columnDefinition = "VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin")
     private String encodedUrlId;
     private String url;
    // @Column( unique = true)BCZ THIS HAPPENS IT ALL USER LEVEL SO WILL HAVE TO ADD FOR PER USER
