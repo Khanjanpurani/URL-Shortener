@@ -13,25 +13,33 @@ import java.util.Optional;
 @Service
 public class RedirectService {
 
-    private Logger _log = LoggerFactory.getLogger(RedirectService.class);
+    private static final Logger log =
+            LoggerFactory.getLogger(RedirectService.class);
 
-    private final UrlRepository urlRepository;
+    private final RedisService redisService;
 
-    public RedirectService(UrlRepository urlRepository){
-        this.urlRepository  = urlRepository;
+    public RedirectService(RedisService redisService) {
+        this.redisService = redisService;
     }
 
     @LogExecutionTiming
-    public String getOriginalUrl(String id) {
-        _log.info("Received short ID: " + id);
-        Url url = urlRepository.findUrlByEncodedUrlId(id).
-                orElseThrow(UrlNotFoundException::new);
-        return url.getUrl();
+    public String getOriginalUrl(String encodedUrlId) {
 
-//        Url url = urlRepository.findByEncodedUrlId(encodedId)
-//                .orElseThrow(() ->
-//                        new RuntimeException("Short URL not found"));
-//
-//        return url.getUrl();
+        log.info("Received short ID: {}", encodedUrlId);
+
+        return redisService.getOriginalUrl(encodedUrlId);
     }
+//    @LogExecutionTiming
+//    public String getOriginalUrl(String id) {
+//        _log.info("Received short ID: " + id);
+//        Url url = urlRepository.findUrlByEncodedUrlId(id).
+//                orElseThrow(UrlNotFoundException::new);
+//        return url.getUrl();
+//
+////        Url url = urlRepository.findByEncodedUrlId(encodedId)
+////                .orElseThrow(() ->
+////                        new RuntimeException("Short URL not found"));
+////
+////        return url.getUrl();
+//    }
 }
