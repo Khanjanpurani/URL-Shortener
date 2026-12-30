@@ -25,4 +25,11 @@ public class GlobalExceptionHandler {
         problemDetail.setTitle("Issue in url input");
         return problemDetail;
     }
+
+    @ExceptionHandler(RateLimitExceededException.class)
+    public ResponseEntity<String> handleRateLimitExceeded(RateLimitExceededException ex) {
+        return ResponseEntity
+                .status(HttpStatus.TOO_MANY_REQUESTS)
+                .body(ex.getMessage());
+    }
 }
