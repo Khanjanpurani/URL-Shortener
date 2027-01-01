@@ -40,14 +40,21 @@ public class RateLimitFilter extends OncePerRequestFilter {
             rateLimitService.checkRateLimit(userId);
         } catch (RateLimitExceededException ex) {
 
+            long retryAfter = ex.getRetryAfterSeconds();
+
             response.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
             response.setContentType("application/json");
+
+            // Standard HTTP header
+            response.setHeader("Retry-After", String.valueOf(retryAfter));
+
             response.getWriter().write("""
             {
                 "error": "Rate limit exceeded",
-                "message": "Maximum 100 requests per minute"
+                "message": "%s",
+                "retryAfter": %d
             }
-            """);
+            """.formatted(ex.getMessage(), retryAfter));
 
             return;
         }
