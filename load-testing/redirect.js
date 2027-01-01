@@ -1,5 +1,6 @@
+
 import http from 'k6/http';
-import { check } from 'k6';
+import { check, sleep } from 'k6';
 
 // Select test using: -e TEST_TYPE=load   (smoke | load | stress | spike)
 const TEST_TYPE = __ENV.TEST_TYPE || 'smoke';
@@ -79,6 +80,9 @@ export const options = {
         http_req_failed: ['rate<0.01'],          // less than 1% errors
         http_req_duration: ['p(95)<200'],        // 95% of requests under 200 ms
     },
+    // setup() creates URL_COUNT URLs through POST /s, which is rate limited (default 100/min).
+    // When it gets 429 it waits for Retry-After, so setup can take ~1-2 min. k6's default is 60s.
+    setupTimeout: '5m',
 };
 
 // Runs ONCE: log in, create URL_COUNT short URLs, return their codes to all VUs
@@ -104,16 +108,7 @@ export function setup() {
     const codes = [];
 
     for (let i = 0; i < URL_COUNT; i++) {
-        const res = http.post(
-            `${BASE_URL}/s`,
-            JSON.stringify({ url: `https://example.com/k6-redirect?runId=${runId}&n=${i}` }),
-            {
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`,
-                },
-            }
-        );
+        const res = createShortUrl(token, `https://example.com/k6-redirect?runId=${runId}&n=${i}`);
 
         if (res.status !== 200) {
             throw new Error(`Creating short URL ${i} failed: ${res.status} ${res.body}`);
@@ -129,6 +124,32 @@ export function setup() {
 
     // Token is not returned: /r/** is public, so the redirect test sends no JWT
     return { codes };
+}
+
+// POST /s, and if the rate limiter says 429: wait Retry-After seconds and try again (max 5 times).
+// This is what a well-behaved client does with the Retry-After header.
+function createShortUrl(token, url) {
+    for (let attempt = 1; ; attempt++) {
+        const res = http.post(
+            `${BASE_URL}/s`,
+            JSON.stringify({ url }),
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`,
+                },
+                tags: { name: 'setup POST /s' },   // keep setup requests apart from the redirect numbers
+            }
+        );
+
+        if (res.status !== 429 || attempt === 5) {
+            return res;
+        }
+
+        const waitSeconds = parseInt(res.headers['Retry-After'], 10) || 1;
+        console.log(`Rate limited while creating URLs, waiting ${waitSeconds}s (Retry-After)`);
+        sleep(waitSeconds);
+    }
 }
 
 // One iteration = one redirect to a random code

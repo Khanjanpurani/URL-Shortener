@@ -1,0 +1,284 @@
+﻿
+         /\      Grafana   /ΓÇ╛ΓÇ╛/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ΓÇ╛ΓÇ╛\ 
+  /          \   |   (  |  (ΓÇ╛)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: redirect.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 10 max VUs, 40s max duration (incl. graceful stop):
+              * redirect_test: 5.00 iterations/s for 10s (maxVUs: 5-10, gracefulStop: 30s)
+
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+running (1m07.0s), 01/05 VUs, 0 complete and 0 interrupted iterations
+redirect_test   [   0% ] 01/05 VUs  00.0s/10s  5.00 iters/s
+
+running (1m08.0s), 00/05 VUs, 6 complete and 0 interrupted iterations
+redirect_test   [  10% ] 00/05 VUs  01.0s/10s  5.00 iters/s
+
+running (1m09.0s), 00/05 VUs, 11 complete and 0 interrupted iterations
+redirect_test   [  20% ] 00/05 VUs  02.0s/10s  5.00 iters/s
+
+running (1m10.0s), 00/05 VUs, 16 complete and 0 interrupted iterations
+redirect_test   [  30% ] 00/05 VUs  03.0s/10s  5.00 iters/s
+
+running (1m11.0s), 00/05 VUs, 21 complete and 0 interrupted iterations
+redirect_test   [  40% ] 00/05 VUs  04.0s/10s  5.00 iters/s
+
+running (1m12.0s), 00/05 VUs, 26 complete and 0 interrupted iterations
+redirect_test   [  50% ] 00/05 VUs  05.0s/10s  5.00 iters/s
+
+running (1m13.0s), 00/05 VUs, 31 complete and 0 interrupted iterations
+redirect_test   [  60% ] 00/05 VUs  06.0s/10s  5.00 iters/s
+
+running (1m14.0s), 00/05 VUs, 36 complete and 0 interrupted iterations
+redirect_test   [  70% ] 00/05 VUs  07.0s/10s  5.00 iters/s
+
+running (1m15.0s), 00/05 VUs, 41 complete and 0 interrupted iterations
+redirect_test   [  80% ] 00/05 VUs  08.0s/10s  5.00 iters/s
+
+running (1m16.0s), 00/05 VUs, 46 complete and 0 interrupted iterations
+redirect_test   [  90% ] 00/05 VUs  09.0s/10s  5.00 iters/s
+
+
+  Γûê THRESHOLDS 
+
+    http_req_duration
+    Γ£ô 'p(95)<200' p(95)=103.9ms
+
+    http_req_failed
+    Γ£ô 'rate<0.01' rate=0.79%
+
+
+  Γûê TOTAL RESULTS 
+
+    checks_total.......: 100     1.299544/s
+    checks_succeeded...: 100.00% 100 out of 100
+    checks_failed......: 0.00%   0 out of 100
+
+    Γ£ô redirect returns 302
+    Γ£ô has Location header
+
+    HTTP
+    http_req_duration..............: avg=54.83ms min=546.9┬╡s med=46.72ms max=245.96ms p(90)=95.95ms p(95)=103.9ms 
+      { expected_response:true }...: avg=55.05ms min=3.51ms  med=46.72ms max=245.96ms p(90)=95.95ms p(95)=104.21ms
+    http_req_failed................: 0.79% 2 out of 253
+    http_reqs......................: 253   3.287846/s
+
+    EXECUTION
+    iteration_duration.............: avg=20.96ms min=3.51ms  med=15.39ms max=247.93ms p(90)=23.47ms p(95)=38.35ms 
+    iterations.....................: 50    0.649772/s
+    vus............................: 0     min=0        max=1
+    vus_max........................: 5     min=5        max=5
+
+    NETWORK
+    data_received..................: 85 kB 1.1 kB/s
+    data_sent......................: 73 kB 942 B/s
+
+
+
+
+running (1m17.0s), 00/05 VUs, 50 complete and 0 interrupted iterations
+redirect_test Γ£ô [ 100% ] 00/05 VUs  10s  5.00 iters/s

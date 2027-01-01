@@ -1,0 +1,437 @@
+﻿
+         /\      Grafana   /ΓÇ╛ΓÇ╛/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ΓÇ╛ΓÇ╛\ 
+  /          \   |   (  |  (ΓÇ╛)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: redirect.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 300 max VUs, 1m30s max duration (incl. graceful stop):
+              * redirect_test: Up to 800.00 iterations/s for 1m0s over 4 stages (maxVUs: 100-300, gracefulStop: 30s)
+
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+Run             [ 100% ] setup()
+redirect_test   [   0% ]
+
+running (1m08.0s), 001/100 VUs, 25 complete and 0 interrupted iterations
+redirect_test   [   1% ] 001/100 VUs  0m00.5s/1m0s  050.00 iters/s
+
+running (1m09.0s), 001/100 VUs, 75 complete and 0 interrupted iterations
+redirect_test   [   3% ] 001/100 VUs  0m01.5s/1m0s  050.00 iters/s
+
+running (1m10.0s), 000/100 VUs, 126 complete and 0 interrupted iterations
+redirect_test   [   4% ] 000/100 VUs  0m02.5s/1m0s  050.00 iters/s
+
+running (1m11.0s), 001/100 VUs, 175 complete and 0 interrupted iterations
+redirect_test   [   6% ] 001/100 VUs  0m03.5s/1m0s  050.00 iters/s
+
+running (1m12.0s), 001/100 VUs, 225 complete and 0 interrupted iterations
+redirect_test   [   8% ] 001/100 VUs  0m04.5s/1m0s  050.00 iters/s
+
+running (1m13.0s), 001/100 VUs, 275 complete and 0 interrupted iterations
+redirect_test   [   9% ] 001/100 VUs  0m05.5s/1m0s  050.00 iters/s
+
+running (1m14.0s), 000/100 VUs, 326 complete and 0 interrupted iterations
+redirect_test   [  11% ] 000/100 VUs  0m06.5s/1m0s  050.00 iters/s
+
+running (1m15.0s), 000/100 VUs, 376 complete and 0 interrupted iterations
+redirect_test   [  13% ] 000/100 VUs  0m07.5s/1m0s  050.00 iters/s
+
+running (1m16.0s), 000/100 VUs, 426 complete and 0 interrupted iterations
+redirect_test   [  14% ] 000/100 VUs  0m08.5s/1m0s  050.00 iters/s
+
+running (1m17.0s), 001/100 VUs, 475 complete and 0 interrupted iterations
+redirect_test   [  16% ] 001/100 VUs  0m09.5s/1m0s  050.00 iters/s
+
+running (1m18.0s), 000/100 VUs, 526 complete and 0 interrupted iterations
+redirect_test   [  18% ] 000/100 VUs  0m10.5s/1m0s  050.00 iters/s
+
+running (1m19.0s), 001/100 VUs, 575 complete and 0 interrupted iterations
+redirect_test   [  19% ] 001/100 VUs  0m11.5s/1m0s  050.00 iters/s
+
+running (1m20.0s), 001/100 VUs, 625 complete and 0 interrupted iterations
+redirect_test   [  21% ] 001/100 VUs  0m12.5s/1m0s  050.00 iters/s
+
+running (1m21.0s), 000/100 VUs, 676 complete and 0 interrupted iterations
+redirect_test   [  23% ] 000/100 VUs  0m13.5s/1m0s  050.00 iters/s
+
+running (1m22.0s), 001/100 VUs, 725 complete and 0 interrupted iterations
+redirect_test   [  24% ] 001/100 VUs  0m14.5s/1m0s  050.00 iters/s
+
+running (1m23.0s), 001/100 VUs, 775 complete and 0 interrupted iterations
+redirect_test   [  26% ] 001/100 VUs  0m15.5s/1m0s  050.00 iters/s
+
+running (1m24.0s), 001/100 VUs, 825 complete and 0 interrupted iterations
+redirect_test   [  28% ] 001/100 VUs  0m16.5s/1m0s  050.00 iters/s
+
+running (1m25.0s), 000/100 VUs, 876 complete and 0 interrupted iterations
+redirect_test   [  29% ] 000/100 VUs  0m17.5s/1m0s  050.00 iters/s
+
+running (1m26.0s), 000/100 VUs, 926 complete and 0 interrupted iterations
+redirect_test   [  31% ] 000/100 VUs  0m18.5s/1m0s  050.00 iters/s
+
+running (1m27.0s), 001/100 VUs, 975 complete and 0 interrupted iterations
+redirect_test   [  33% ] 001/100 VUs  0m19.5s/1m0s  050.00 iters/s
+
+running (1m28.0s), 000/100 VUs, 1046 complete and 0 interrupted iterations
+redirect_test   [  34% ] 000/100 VUs  0m20.5s/1m0s  128.26 iters/s
+
+running (1m29.0s), 002/100 VUs, 1249 complete and 0 interrupted iterations
+redirect_test   [  36% ] 002/100 VUs  0m21.5s/1m0s  279.20 iters/s
+
+running (1m30.0s), 002/100 VUs, 1602 complete and 0 interrupted iterations
+redirect_test   [  38% ] 002/100 VUs  0m22.5s/1m0s  428.78 iters/s
+
+running (1m31.0s), 001/100 VUs, 2106 complete and 0 interrupted iterations
+redirect_test   [  39% ] 001/100 VUs  0m23.5s/1m0s  578.58 iters/s
+
+running (1m32.0s), 004/100 VUs, 2758 complete and 0 interrupted iterations
+redirect_test   [  41% ] 004/100 VUs  0m24.5s/1m0s  728.87 iters/s
+
+running (1m33.0s), 002/100 VUs, 3543 complete and 0 interrupted iterations
+redirect_test   [  43% ] 002/100 VUs  0m25.5s/1m0s  800.00 iters/s
+
+running (1m34.0s), 002/100 VUs, 4343 complete and 0 interrupted iterations
+redirect_test   [  44% ] 002/100 VUs  0m26.5s/1m0s  800.00 iters/s
+
+running (1m35.0s), 001/100 VUs, 5144 complete and 0 interrupted iterations
+redirect_test   [  46% ] 001/100 VUs  0m27.5s/1m0s  800.00 iters/s
+
+running (1m36.0s), 002/100 VUs, 5943 complete and 0 interrupted iterations
+redirect_test   [  48% ] 002/100 VUs  0m28.5s/1m0s  800.00 iters/s
+
+running (1m37.0s), 003/100 VUs, 6742 complete and 0 interrupted iterations
+redirect_test   [  49% ] 003/100 VUs  0m29.5s/1m0s  800.00 iters/s
+
+running (1m38.0s), 002/100 VUs, 7543 complete and 0 interrupted iterations
+redirect_test   [  51% ] 002/100 VUs  0m30.5s/1m0s  800.00 iters/s
+
+running (1m39.0s), 002/100 VUs, 8343 complete and 0 interrupted iterations
+redirect_test   [  53% ] 002/100 VUs  0m31.5s/1m0s  800.00 iters/s
+
+running (1m40.0s), 002/100 VUs, 9143 complete and 0 interrupted iterations
+redirect_test   [  54% ] 002/100 VUs  0m32.5s/1m0s  800.00 iters/s
+
+running (1m41.0s), 002/100 VUs, 9943 complete and 0 interrupted iterations
+redirect_test   [  56% ] 002/100 VUs  0m33.5s/1m0s  800.00 iters/s
+
+running (1m42.0s), 003/100 VUs, 10742 complete and 0 interrupted iterations
+redirect_test   [  58% ] 003/100 VUs  0m34.5s/1m0s  800.00 iters/s
+
+running (1m43.0s), 002/100 VUs, 11543 complete and 0 interrupted iterations
+redirect_test   [  59% ] 002/100 VUs  0m35.5s/1m0s  800.00 iters/s
+
+running (1m44.0s), 002/100 VUs, 12343 complete and 0 interrupted iterations
+redirect_test   [  61% ] 002/100 VUs  0m36.5s/1m0s  800.00 iters/s
+
+running (1m45.0s), 003/100 VUs, 13142 complete and 0 interrupted iterations
+redirect_test   [  63% ] 003/100 VUs  0m37.5s/1m0s  800.00 iters/s
+
+running (1m46.0s), 002/100 VUs, 13943 complete and 0 interrupted iterations
+redirect_test   [  64% ] 002/100 VUs  0m38.5s/1m0s  800.00 iters/s
+
+running (1m47.0s), 003/100 VUs, 14743 complete and 0 interrupted iterations
+redirect_test   [  66% ] 003/100 VUs  0m39.5s/1m0s  800.00 iters/s
+
+running (1m48.0s), 001/100 VUs, 15543 complete and 0 interrupted iterations
+redirect_test   [  68% ] 001/100 VUs  0m40.5s/1m0s  800.00 iters/s
+
+running (1m49.0s), 003/100 VUs, 16342 complete and 0 interrupted iterations
+redirect_test   [  69% ] 003/100 VUs  0m41.5s/1m0s  800.00 iters/s
+
+running (1m50.0s), 002/100 VUs, 17143 complete and 0 interrupted iterations
+redirect_test   [  71% ] 002/100 VUs  0m42.5s/1m0s  800.00 iters/s
+
+running (1m51.0s), 003/100 VUs, 17942 complete and 0 interrupted iterations
+redirect_test   [  73% ] 003/100 VUs  0m43.5s/1m0s  800.00 iters/s
+
+running (1m52.0s), 002/100 VUs, 18743 complete and 0 interrupted iterations
+redirect_test   [  74% ] 002/100 VUs  0m44.5s/1m0s  800.00 iters/s
+
+running (1m53.0s), 002/100 VUs, 19543 complete and 0 interrupted iterations
+redirect_test   [  76% ] 002/100 VUs  0m45.5s/1m0s  800.00 iters/s
+
+running (1m54.0s), 003/100 VUs, 20342 complete and 0 interrupted iterations
+redirect_test   [  78% ] 003/100 VUs  0m46.5s/1m0s  800.00 iters/s
+
+running (1m55.0s), 003/100 VUs, 21142 complete and 0 interrupted iterations
+redirect_test   [  79% ] 003/100 VUs  0m47.5s/1m0s  800.00 iters/s
+
+running (1m56.0s), 002/100 VUs, 21943 complete and 0 interrupted iterations
+redirect_test   [  81% ] 002/100 VUs  0m48.5s/1m0s  800.00 iters/s
+
+running (1m57.0s), 002/100 VUs, 22743 complete and 0 interrupted iterations
+redirect_test   [  83% ] 002/100 VUs  0m49.5s/1m0s  800.00 iters/s
+
+running (1m58.0s), 002/100 VUs, 23543 complete and 0 interrupted iterations
+redirect_test   [  84% ] 002/100 VUs  0m50.5s/1m0s  800.00 iters/s
+
+running (1m59.0s), 003/100 VUs, 24342 complete and 0 interrupted iterations
+redirect_test   [  86% ] 003/100 VUs  0m51.5s/1m0s  800.00 iters/s
+
+running (2m00.0s), 001/100 VUs, 25144 complete and 0 interrupted iterations
+redirect_test   [  88% ] 001/100 VUs  0m52.5s/1m0s  800.00 iters/s
+
+running (2m01.0s), 001/100 VUs, 25944 complete and 0 interrupted iterations
+redirect_test   [  89% ] 001/100 VUs  0m53.5s/1m0s  800.00 iters/s
+
+running (2m02.0s), 002/100 VUs, 26743 complete and 0 interrupted iterations
+redirect_test   [  91% ] 002/100 VUs  0m54.5s/1m0s  800.00 iters/s
+
+running (2m03.0s), 003/100 VUs, 27522 complete and 0 interrupted iterations
+redirect_test   [  93% ] 003/100 VUs  0m55.5s/1m0s  721.01 iters/s
+
+running (2m04.0s), 002/100 VUs, 28168 complete and 0 interrupted iterations
+redirect_test   [  94% ] 002/100 VUs  0m56.5s/1m0s  571.27 iters/s
+
+running (2m05.0s), 002/100 VUs, 28665 complete and 0 interrupted iterations
+redirect_test   [  96% ] 002/100 VUs  0m57.5s/1m0s  421.01 iters/s
+
+running (2m06.0s), 001/100 VUs, 29012 complete and 0 interrupted iterations
+redirect_test   [  98% ] 001/100 VUs  0m58.5s/1m0s  271.02 iters/s
+
+running (2m07.0s), 001/100 VUs, 29208 complete and 0 interrupted iterations
+redirect_test   [  99% ] 001/100 VUs  0m59.5s/1m0s  121.04 iters/s
+
+
+  Γûê THRESHOLDS 
+
+    http_req_duration
+    Γ£ô 'p(95)<200' p(95)=5.5ms
+
+    http_req_failed
+    Γ£ô 'rate<0.01' rate=0.00%
+
+
+  Γûê TOTAL RESULTS 
+
+    checks_total.......: 58498   458.992827/s
+    checks_succeeded...: 100.00% 58498 out of 58498
+    checks_failed......: 0.00%   0 out of 58498
+
+    Γ£ô redirect returns 302
+    Γ£ô has Location header
+
+    HTTP
+    http_req_duration..............: avg=3.82ms min=0s med=3.05ms max=234.76ms p(90)=4.94ms p(95)=5.5ms 
+      { expected_response:true }...: avg=3.82ms min=0s med=3.05ms max=234.76ms p(90)=4.94ms p(95)=5.5ms 
+    http_req_failed................: 0.00%  2 out of 29452
+    http_reqs......................: 29452  231.089212/s
+
+    EXECUTION
+    iteration_duration.............: avg=3.53ms min=0s med=3.25ms max=49.13ms  p(90)=5.14ms p(95)=5.64ms
+    iterations.....................: 29249  229.496414/s
+    vus............................: 1      min=0          max=5  
+    vus_max........................: 100    min=100        max=100
+
+    NETWORK
+    data_received..................: 9.2 MB 72 kB/s
+    data_sent......................: 2.3 MB 18 kB/s
+
+
+
+
+running (2m07.4s), 000/100 VUs, 29249 complete and 0 interrupted iterations
+redirect_test Γ£ô [ 100% ] 000/100 VUs  1m0s  051.46 iters/s

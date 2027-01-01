@@ -1,6 +1,6 @@
-
 import http from 'k6/http';
 import { check } from 'k6';
+import { Trend, Counter } from 'k6/metrics';
 
 // Select test using: -e TEST_TYPE=load
 const TEST_TYPE = __ENV.TEST_TYPE || 'smoke';
@@ -9,6 +9,14 @@ const BASE_URL = 'http://localhost:8080';
 
 const USERNAME = 'k6tester';
 const PASSWORD = 'TestPass123!';
+
+// Rate limiting metrics: split response times by outcome
+const allowedDuration = new Trend('allowed_duration', true);   // 200 responses (reached the controller)
+const rejectedDuration = new Trend('rejected_duration', true); // 429 responses (stopped by the rate limiter)
+const rateLimited = new Counter('rate_limited');               // how many requests got 429
+
+// 429 is an EXPECTED answer when the limiter is on: do not count it in http_req_failed
+http.setResponseCallback(http.expectedStatuses(200, 429));
 
 // Different workloads for each test
 const testConfigurations = {
@@ -130,12 +138,22 @@ export default function (data) {
         }
     );
 
+    if (response.status === 200) {
+        allowedDuration.add(response.timings.duration);
+    } else if (response.status === 429) {
+        rejectedDuration.add(response.timings.duration);
+        rateLimited.add(1);
+    }
+
     const success = check(response, {
-        'shorten API returns 200': (res) => res.status === 200,
-        'response contains shortened URL': (res) =>
-            res.body && res.body.length > 0,
+        'status is 200 or 429': (res) => res.status === 200 || res.status === 429,
+        '200 contains shortened URL': (res) =>
+            res.status !== 200 || (res.body && res.body.length > 0),
+        '429 has Retry-After >= 1': (res) =>
+            res.status !== 429 || parseInt(res.headers['Retry-After'], 10) >= 1,
     });
 
+    // Only log REAL errors (500, 401, 403, timeouts...), not rate-limited requests
     if (!success) {
         console.error(
             `VU=${__VU} ITER=${__ITER} STATUS=${response.status} BODY=${response.body}`

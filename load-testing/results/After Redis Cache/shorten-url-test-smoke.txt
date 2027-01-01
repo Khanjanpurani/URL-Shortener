@@ -1,0 +1,91 @@
+﻿
+         /\      Grafana   /ΓÇ╛ΓÇ╛/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ΓÇ╛ΓÇ╛\ 
+  /          \   |   (  |  (ΓÇ╛)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: shorten-url-test.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 10 max VUs, 40s max duration (incl. graceful stop):
+              * shorten_test: 5.00 iterations/s for 10s (maxVUs: 5-10, gracefulStop: 30s)
+
+
+Run            [ 100% ] setup()
+shorten_test   [   0% ]
+
+Run            [ 100% ] setup()
+shorten_test   [   0% ]
+
+Run            [ 100% ] setup()
+shorten_test   [   0% ]
+
+running (04.0s), 05/05 VUs, 0 complete and 0 interrupted iterations
+shorten_test   [  10% ] 05/05 VUs  01.0s/10s  5.00 iters/s
+
+running (05.0s), 00/08 VUs, 7 complete and 0 interrupted iterations
+shorten_test   [  20% ] 00/08 VUs  02.0s/10s  5.00 iters/s
+
+running (06.0s), 00/08 VUs, 12 complete and 0 interrupted iterations
+shorten_test   [  30% ] 00/08 VUs  03.0s/10s  5.00 iters/s
+
+running (07.0s), 00/08 VUs, 17 complete and 0 interrupted iterations
+shorten_test   [  40% ] 00/08 VUs  04.0s/10s  5.00 iters/s
+
+running (08.0s), 00/08 VUs, 22 complete and 0 interrupted iterations
+shorten_test   [  50% ] 00/08 VUs  05.0s/10s  5.00 iters/s
+
+running (09.0s), 00/08 VUs, 27 complete and 0 interrupted iterations
+shorten_test   [  60% ] 00/08 VUs  06.0s/10s  5.00 iters/s
+
+running (10.0s), 01/08 VUs, 31 complete and 0 interrupted iterations
+shorten_test   [  70% ] 01/08 VUs  07.0s/10s  5.00 iters/s
+
+running (11.0s), 00/08 VUs, 37 complete and 0 interrupted iterations
+shorten_test   [  80% ] 00/08 VUs  08.0s/10s  5.00 iters/s
+
+running (12.0s), 00/08 VUs, 42 complete and 0 interrupted iterations
+shorten_test   [  90% ] 00/08 VUs  09.0s/10s  5.00 iters/s
+
+running (13.0s), 01/08 VUs, 46 complete and 0 interrupted iterations
+shorten_test   [ 100% ] 01/08 VUs  10.0s/10s  5.00 iters/s
+
+
+  Γûê TOTAL RESULTS 
+
+    checks_total.......: 144     10.95165/s
+    checks_succeeded...: 100.00% 144 out of 144
+    checks_failed......: 0.00%   0 out of 144
+
+    Γ£ô status is 200 or 429
+    Γ£ô 200 contains shortened URL
+    Γ£ô 429 has Retry-After >= 1
+
+    CUSTOM
+    allowed_duration...............: avg=281.46ms min=53.93ms med=132.15ms max=1.9s  p(90)=823.37ms p(95)=1.43s
+
+    HTTP
+    http_req_duration..............: avg=335.89ms min=53.93ms med=132.28ms max=2.94s p(90)=1.14s    p(95)=1.62s
+      { expected_response:true }...: avg=335.89ms min=53.93ms med=132.28ms max=2.94s p(90)=1.14s    p(95)=1.62s
+    http_req_failed................: 0.00% 0 out of 49
+    http_reqs......................: 49    3.726603/s
+
+    EXECUTION
+    dropped_iterations.............: 3     0.228159/s
+    iteration_duration.............: avg=282.03ms min=53.93ms med=133.01ms max=1.9s  p(90)=825.06ms p(95)=1.43s
+    iterations.....................: 48    3.65055/s
+    vus............................: 1     min=0       max=5
+    vus_max........................: 8     min=5       max=8
+
+    NETWORK
+    data_received..................: 17 kB 1.3 kB/s
+    data_sent......................: 17 kB 1.3 kB/s
+
+
+
+
+running (13.1s), 00/08 VUs, 48 complete and 0 interrupted iterations
+shorten_test Γ£ô [ 100% ] 00/08 VUs  10s  5.00 iters/s
