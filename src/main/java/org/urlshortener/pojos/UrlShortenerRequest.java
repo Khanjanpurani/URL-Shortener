@@ -1,12 +1,14 @@
 package org.urlshortener.pojos;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 
 public class UrlShortenerRequest {
 
     //@NonNull
     @NotBlank
+    @Size(max = 2000)
     private String url;
     public UrlShortenerRequest() {
     }

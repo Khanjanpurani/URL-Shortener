@@ -1,0 +1,82 @@
+﻿
+         /\      Grafana   /ΓÇ╛ΓÇ╛/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ΓÇ╛ΓÇ╛\ 
+  /          \   |   (  |  (ΓÇ╛)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: shorten-url-test.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 10 max VUs, 40s max duration (incl. graceful stop):
+              * shorten_test: 5.00 iterations/s for 10s (maxVUs: 5-10, gracefulStop: 30s)
+
+
+running (01.0s), 03/05 VUs, 0 complete and 0 interrupted iterations
+shorten_test   [   6% ] 03/05 VUs  00.6s/10s  5.00 iters/s
+
+running (02.0s), 06/07 VUs, 0 complete and 0 interrupted iterations
+shorten_test   [  16% ] 06/07 VUs  01.6s/10s  5.00 iters/s
+
+running (03.0s), 00/07 VUs, 11 complete and 0 interrupted iterations
+shorten_test   [  26% ] 00/07 VUs  02.6s/10s  5.00 iters/s
+
+running (04.0s), 00/07 VUs, 16 complete and 0 interrupted iterations
+shorten_test   [  36% ] 00/07 VUs  03.6s/10s  5.00 iters/s
+
+running (05.0s), 00/07 VUs, 21 complete and 0 interrupted iterations
+shorten_test   [  46% ] 00/07 VUs  04.6s/10s  5.00 iters/s
+
+running (06.0s), 00/07 VUs, 26 complete and 0 interrupted iterations
+shorten_test   [  56% ] 00/07 VUs  05.6s/10s  5.00 iters/s
+
+running (07.0s), 00/07 VUs, 31 complete and 0 interrupted iterations
+shorten_test   [  66% ] 00/07 VUs  06.6s/10s  5.00 iters/s
+
+running (08.0s), 00/07 VUs, 36 complete and 0 interrupted iterations
+shorten_test   [  76% ] 00/07 VUs  07.6s/10s  5.00 iters/s
+
+running (09.0s), 00/07 VUs, 41 complete and 0 interrupted iterations
+shorten_test   [  86% ] 00/07 VUs  08.6s/10s  5.00 iters/s
+
+running (10.0s), 00/07 VUs, 46 complete and 0 interrupted iterations
+shorten_test   [  96% ] 00/07 VUs  09.6s/10s  5.00 iters/s
+
+
+  Γûê TOTAL RESULTS 
+
+    checks_total.......: 147     14.018672/s
+    checks_succeeded...: 100.00% 147 out of 147
+    checks_failed......: 0.00%   0 out of 147
+
+    Γ£ô status is 200 or 429
+    Γ£ô 200 contains shortened URL
+    Γ£ô 429 has Retry-After >= 1
+
+    CUSTOM
+    allowed_duration...............: avg=185.45ms min=26.01ms med=69.43ms max=1.6s p(90)=476.1ms  p(95)=1.12s
+
+    HTTP
+    http_req_duration..............: avg=189.69ms min=26.01ms med=70ms    max=1.6s p(90)=437.72ms p(95)=1.11s
+      { expected_response:true }...: avg=189.69ms min=26.01ms med=70ms    max=1.6s p(90)=437.72ms p(95)=1.11s
+    http_req_failed................: 0.00% 0 out of 50
+    http_reqs......................: 50    4.768256/s
+
+    EXECUTION
+    dropped_iterations.............: 2     0.19073/s
+    iteration_duration.............: avg=185.75ms min=26.01ms med=69.95ms max=1.6s p(90)=477.14ms p(95)=1.12s
+    iterations.....................: 49    4.672891/s
+    vus............................: 0     min=0       max=6
+    vus_max........................: 7     min=5       max=7
+
+    NETWORK
+    data_received..................: 17 kB 1.6 kB/s
+    data_sent......................: 17 kB 1.6 kB/s
+
+
+
+
+running (10.5s), 00/07 VUs, 49 complete and 0 interrupted iterations
+shorten_test Γ£ô [ 100% ] 00/07 VUs  10s  5.00 iters/s
