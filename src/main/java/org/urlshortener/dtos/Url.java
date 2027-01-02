@@ -1,6 +1,7 @@
 package org.urlshortener.dtos;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
 import org.hibernate.validator.constraints.BitcoinAddress;
 
 //ADDED THIS CONSTRAINT SO SAME USER SENDING SAME URL TO SHORTEN AND THAT REQs COMES AT SAME TIME CREATING RACE CONDITION
@@ -19,7 +20,11 @@ public class Url {
     // Case-sensitive Base62 ID SO 6A and 6a CAN BE INSERTED AND UPDATED WITHOUT GIVING SQL INTEGRITY EXCEPTION
     @Column(unique = true, columnDefinition = "VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin")
     private String encodedUrlId;
+
+    @Column(length = 2048)
+    @Size(max = 2048)
     private String url;
+
    // @Column( unique = true)BCZ THIS HAPPENS IT ALL USER LEVEL SO WILL HAVE TO ADD FOR PER USER
    @Column(name = "url_hash")
     private String urlHash;

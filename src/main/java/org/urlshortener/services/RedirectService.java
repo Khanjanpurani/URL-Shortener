@@ -13,8 +13,7 @@ import java.util.Optional;
 @Service
 public class RedirectService {
 
-    private static final Logger log =
-            LoggerFactory.getLogger(RedirectService.class);
+    private static final Logger log = LoggerFactory.getLogger(RedirectService.class);
 
     private final RedisService redisService;
 

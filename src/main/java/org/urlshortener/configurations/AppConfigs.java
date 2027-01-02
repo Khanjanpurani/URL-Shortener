@@ -11,9 +11,8 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.urlshortener.filter.JwtFilter;
 import org.urlshortener.filter.RateLimitFilter;
-import org.urlshortener.services.JwtService;
-
-import java.net.http.HttpRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 
 @Configuration
 public class AppConfigs {
@@ -38,16 +37,18 @@ public class AppConfigs {
 
         httpSecurity.csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .exceptionHandling(exception -> exception.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
                 .addFilterAfter(rateLimitFilter, JwtFilter.class)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                                 "/auth/register",
                                 "/auth/login",
-                                "/auth/verify-email",
-                                "/auth/resend-verification",
-                                "/auth/forgot-password",
-                                "/auth/reset-password",
+                               "/error",
+                               // "/auth/verify-email",
+                                //"/auth/resend-verification",
+                                //"/auth/forgot-password",
+                               // "/auth/reset-password",
                                 "/r/**"
                         ).permitAll()
                         .anyRequest().authenticated());

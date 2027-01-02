@@ -35,7 +35,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
         //WAS GETTING AUTHENTICATION NULL HERE IN CASE WHEN JWT TOKEN IS NOT SENT AS JWT FILTER RUNS FOR ALL REQs SO IN CASE REQUEST IS SENT WITHOUT JWT WE PASS IT TO NEXT FILTER SO HERE WE GET NULL SO PUT A CHECK HERE AND RETURN IT SO IT GETS REJECTED/RETURNED 403 BY AUTHORIZATION FILTER
-        if (authentication == null) {
+        if (authentication == null || !authentication.isAuthenticated()) {
             filterChain.doFilter(request, response);
             return;
         }

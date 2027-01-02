@@ -18,14 +18,12 @@ public class LogTimingAspect {
     public Object logMethodTime(ProceedingJoinPoint proceedingJoinPoint) throws Throwable {
         String methodName = proceedingJoinPoint.getSignature().toShortString();
         long startTime = System.nanoTime();
-        _log.info("entering in method {} at time {}",methodName,startTime);
+        _log.debug("entering in method {} at time {}",methodName,startTime);
         try {
            return proceedingJoinPoint.proceed();
         }finally {
             double executionTimeMs = (System.nanoTime() - startTime)/1_000_000.0;
-            _log.info("END: {} | Execution Time: {} ms",
-                    methodName,
-                    String.format("%.3f", executionTimeMs));
+            _log.debug("END: {} | Execution Time: {} ms", methodName, String.format("%.3f", executionTimeMs));
         }
     }
 }

@@ -1,6 +1,10 @@
+
 package org.urlshortener.services;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.dao.DataAccessException;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 import org.urlshortener.exception.RateLimitExceededException;
@@ -11,11 +15,13 @@ import java.util.concurrent.TimeUnit;
 @Service
 public class RateLimitService {
 
+    private static final Logger log = LoggerFactory.getLogger(RateLimitService.class);
+
+    private static final String RATE_LIMIT_PREFIX = "rate-limit:user:";
+
     private final StringRedisTemplate redisTemplate;
     private final int maxRequests;
     private final Duration window;
-
-    private static final String RATE_LIMIT_PREFIX = "rate-limit:user:";
 
     public RateLimitService(StringRedisTemplate redisTemplate,
             @Value("${app.max-request:100}") int maxRequests,
@@ -29,19 +35,29 @@ public class RateLimitService {
 
         String key = RATE_LIMIT_PREFIX + userId;
 
-        Long requestCount = redisTemplate.opsForValue().increment(key);
+        try {
 
-        if (Long.valueOf(1).equals(requestCount)) {
-            redisTemplate.expire(key, window);
-        }
+            redisTemplate.opsForValue().setIfAbsent(key, "0", window);
 
-        if (requestCount == null || requestCount > maxRequests) {
+            Long requestCount = redisTemplate.opsForValue().increment(key);
 
-            Long remainingSeconds = redisTemplate.getExpire(key, TimeUnit.SECONDS);
+            if (requestCount == null) {
+                throw new IllegalStateException("Redis returned a null request count.");
+            }
 
-            long retryAfter = remainingSeconds != null && remainingSeconds > 0 ? remainingSeconds : 1;
+            if (requestCount > maxRequests) {
 
-            throw new RateLimitExceededException("Rate limit exceeded. Maximum " + maxRequests + " requests per " + window.getSeconds() + " seconds.", retryAfter);
+                Long remainingMillis = redisTemplate.getExpire(key, TimeUnit.MILLISECONDS);
+
+                long retryAfter = remainingMillis != null && remainingMillis > 0 ? (remainingMillis + 999) / 1000 : 1;
+
+                throw new RateLimitExceededException("Rate limit exceeded. Maximum " + maxRequests + " requests per " + window.getSeconds() + " seconds.", retryAfter);
+            }
+
+        } catch (RateLimitExceededException e) {
+            throw e;
+        } catch (DataAccessException e) {
+            log.warn("Redis unavailable while checking rate limit for user {}. " + "Allowing request.", userId, e);
         }
     }
 }

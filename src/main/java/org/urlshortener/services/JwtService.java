@@ -1,5 +1,8 @@
+
 package org.urlshortener.services;
 
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtParser;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -11,15 +14,24 @@ import java.util.Date;
 
 @Service
 public class JwtService {
+
+    private static final long EXPIRATION_MILLIS = 15 * 60 * 1000L;
+
     private final SecretKey secretKey;
-    private static final long EXPIRATION_MILLIS = 15 * 60 * 1000L; // 15 minutes
+    private final JwtParser jwtParser;
 
     public JwtService(@Value("${jwt.secret}") String secret) {
+
         byte[] keyBytes = Decoders.BASE64.decode(secret);
         this.secretKey = Keys.hmacShaKeyFor(keyBytes);
+
+        this.jwtParser = Jwts.parser()
+                .verifyWith(secretKey)
+                .build();
     }
 
     public String generateToken(String accountId) {
+
         long now = System.currentTimeMillis();
 
         return Jwts.builder()
@@ -30,22 +42,12 @@ public class JwtService {
                 .compact();
     }
 
-
-    public boolean isTokenValid(String token) {
-        try {
-            Jwts.parser().verifyWith(secretKey).build().parseSignedClaims(token);
-            return true;
-        } catch (io.jsonwebtoken.JwtException | IllegalArgumentException exception) {
-            return false;
-        }
-    }
-
     public String extractAccountId(String token) {
-        return Jwts.parser()
-                .verifyWith(secretKey)
-                .build()
+
+        Claims claims = jwtParser
                 .parseSignedClaims(token)
-                .getPayload()
-                .getSubject();
+                .getPayload();
+
+        return claims.getSubject();
     }
 }
