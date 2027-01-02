@@ -1,6 +1,7 @@
 
 package org.example;
 
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -17,6 +18,7 @@ import java.net.http.HttpResponse;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
@@ -58,8 +60,7 @@ class UrlConcurrencyTest {
         String token = loginAndGetToken();
 
         // 3. Same URL for every request
-        String originalUrl = "https://example.com/concurrency-test/1";
-
+        String originalUrl = "https://example.com/concurrency-test/" + UUID.randomUUID();
         String requestBody = objectMapper.writeValueAsString(
                 Map.of("url", originalUrl)
         );
