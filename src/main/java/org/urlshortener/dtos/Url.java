@@ -3,7 +3,11 @@ package org.urlshortener.dtos;
 import jakarta.persistence.*;
 import org.hibernate.validator.constraints.BitcoinAddress;
 
+//ADDED THIS CONSTRAINT SO SAME USER SENDING SAME URL TO SHORTEN AND THAT REQs COMES AT SAME TIME CREATING RACE CONDITION
 @Entity
+@Table(name = "url", uniqueConstraints = {@UniqueConstraint(
+                name = "uk_user_url_hash",
+                columnNames = {"user_id", "url_hash"})})
 public class Url {
 
     @Id
@@ -17,6 +21,7 @@ public class Url {
     private String encodedUrlId;
     private String url;
    // @Column( unique = true)BCZ THIS HAPPENS IT ALL USER LEVEL SO WILL HAVE TO ADD FOR PER USER
+   @Column(name = "url_hash")
     private String urlHash;
 
     @ManyToOne(fetch = FetchType.LAZY)
